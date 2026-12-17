@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  docs:
+    name: Документация
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      # Ссылки в Markdown; в проекте (не в самом шаблоне) ещё и незаполненные плейсхолдеры.
+      - run: node scripts/check-docs.mjs ${{ github.event.repository.is_template && '--allow-placeholders' || '' }}
+
+  # Добавьте задания проекта: сборка, линтер, тесты. Пример для Node.js:
+  # app:
+  #   name: Сборка и тесты
+  #   runs-on: ubuntu-latest
+  #   steps:
+  #     - uses: actions/checkout@v7
+  #       with:
+  #         persist-credentials: false
+  #     - uses: actions/setup-node@v7
+  #       with:
+  #         node-version-file: .nvmrc
+  #     - run: npm ci
+  #     - run: npm test

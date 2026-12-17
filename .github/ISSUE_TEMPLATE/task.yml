@@ -1,0 +1,33 @@
+name: Карточка задачи
+description: Работа с требованием, сценарием, use case, test case и объёмом
+title: "{{PREFIX}}-: "
+body:
+  - type: markdown
+    attributes:
+      value: "Порядок: сценарий → use case → test case → код. Если чего-то из цепочки нет, первая задача — дописать документы."
+  - type: textarea
+    id: goal
+    attributes:
+      label: Цель и критерий приёмки
+      description: User story и ожидаемый результат. Требование RAD ({{PREFIX}}-Rnn / {{PREFIX}}-NFnn).
+    validations:
+      required: true
+  - type: textarea
+    id: chain
+    attributes:
+      label: Сценарий → use case → test case
+      description: SC-{{PREFIX}}-nn, UC-{{PREFIX}}-nn, TC-{{PREFIX}}-nn. Укажите «нет, написать», если уровня ещё нет.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Объём и проверка
+      description: Какие файлы трогать, какие НЕ трогать, команды проверки.
+    validations:
+      required: true
+  - type: textarea
+    id: refs
+    attributes:
+      label: Ссылки и зависимости
+      description: Документы-спецификация, карточки, от которых зависит задача.

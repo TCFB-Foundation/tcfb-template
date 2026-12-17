@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Уязвимость безопасности
+    url: https://github.com/TCFB-Foundation/{{REPO_NAME}}/security/advisories/new
+    about: Приватное сообщение. Не открывайте публичную issue об уязвимости.
+  - name: Барьер доступности
+    url: https://github.com/TCFB-Foundation/{{REPO_NAME}}/blob/main/ACCESSIBILITY.md
+    about: Как сообщить о проблеме доступности, в том числе конфиденциально.
+  - name: Вопрос о проекте
+    url: https://github.com/TCFB-Foundation/{{REPO_NAME}}/blob/main/SUPPORT.md
+    about: Куда писать с вопросами, которые не являются ошибкой.

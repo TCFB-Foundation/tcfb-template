@@ -1,0 +1,37 @@
+name: Сообщение о дефекте
+description: Что-то работает не так, как описано в RAD или TCS
+title: "Дефект: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: doing
+    attributes:
+      label: Что вы делали
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Устройство, ОС, браузер или версия приложения
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Что произошло и чего вы ожидали
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Шаги воспроизведения
+  - type: input
+    id: tc
+    attributes:
+      label: Связанный use case или test case
+      description: Например UC-{{PREFIX}}-02, TC-{{PREFIX}}-05, если знаете.
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Ошибка или скриншот
+      description: Не прикладывайте персональные данные и пароли.

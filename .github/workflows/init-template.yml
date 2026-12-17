@@ -1,0 +1,49 @@
+name: Настроить проект из шаблона
+
+on:
+  workflow_dispatch:
+    inputs:
+      name:
+        description: "Название проекта (например TaxiLux Torino)"
+        required: true
+      prefix:
+        description: "Префикс ID: 2–3 заглавные латинские буквы (например TL)"
+        required: true
+      email:
+        description: "Почта для связи (поддержка, безопасность, кодекс поведения)"
+        required: true
+      pm:
+        description: "GitHub-логин руководителя проекта (без @)"
+        required: true
+        default: Denis7Kom
+
+permissions:
+  contents: write
+
+jobs:
+  init:
+    # В самом шаблоне не запускается.
+    if: ${{ !github.event.repository.is_template }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Заменить плейсхолдеры
+        env:
+          NAME: ${{ inputs.name }}
+          PREFIX: ${{ inputs.prefix }}
+          EMAIL: ${{ inputs.email }}
+          PM: ${{ inputs.pm }}
+          REPO: ${{ github.event.repository.name }}
+        run: node scripts/init-template.mjs --name "$NAME" --prefix "$PREFIX" --email "$EMAIL" --pm "$PM" --repo "$REPO"
+      - run: node scripts/check-docs.mjs
+      - name: Закоммитить
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "chore: проект настроен из шаблона TCFB"
+          git push

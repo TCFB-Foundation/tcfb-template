@@ -1,0 +1,18 @@
+# зависимости и сборка
+node_modules/
+dist/
+build/
+coverage/
+
+# секреты: никогда не попадают в репозиторий
+.env
+.env.*
+!.env.example
+
+# система и редакторы
+.DS_Store
+Thumbs.db
+*.log
+.idea/
+.vscode/*
+!.vscode/extensions.json
